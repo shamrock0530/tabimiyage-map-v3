@@ -964,9 +964,14 @@ function dataURLToBlob(dataURL) {
 
 // JSONファイルを選択して内容を確認
 async function selectBackupFile() {
-  const input = document.createElement("input");
-  input.type = "file";
-  input.accept = ".json,application/json";
+const oldInput = document.getElementById("restoreFileInput");
+if (oldInput) oldInput.remove();
+const input = document.createElement("input");
+input.id = "restoreFileInput";
+input.type = "file";
+input.accept = ".json,application/json";
+input.style.display = "none";
+document.body.appendChild(input);
 
   input.addEventListener("change", async () => {
     const file = input.files?.[0];
